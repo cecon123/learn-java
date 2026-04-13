@@ -1,33 +1,37 @@
 # Factory Method trong Java
 
+> Factory Method trong Java là một **mẫu thiết kế tạo đối tượng**.
+>
+> Nói thật đơn giản: thay vì viết `new` trực tiếp ở nhiều nơi, ta **giao việc tạo object cho một method riêng**.
+
 ---
 
 ## Mục lục
 
-1. [Factory Method là gì?](#1-factory-method-là-gì)
-2. [Ý tưởng cốt lõi](#2-ý-tưởng-cốt-lõi)
-3. [Factory Method dùng để làm gì](#3-factory-method-dùng-để-làm-gì)
-4. [Ví dụ đời thường dễ hiểu](#4-ví-dụ-đời-thường-dễ-hiểu)
-5. [Vì sao cần Factory Method](#5-vì-sao-cần-factory-method)
-6. [Cấu trúc của Factory Method](#6-cấu-trúc-của-factory-method)
-7. [Ví dụ chuẩn, dễ hiểu](#7-ví-dụ-chuẩn-dễ-hiểu)
+1. [Ý tưởng cốt lõi](#1-ý-tưởng-cốt-lõi)
+2. [Factory Method dùng để làm gì](#2-factory-method-dùng-để-làm-gì)
+3. [Ví dụ đời thường dễ hiểu](#3-ví-dụ-đời-thường-dễ-hiểu)
+4. [Vì sao cần Factory Method](#4-vì-sao-cần-factory-method)
+5. [Cấu trúc của Factory Method](#5-cấu-trúc-của-factory-method)
+6. [Ví dụ chuẩn, dễ hiểu](#6-ví-dụ-chuẩn-dễ-hiểu)
+7. [Kết quả](#7-kết-quả)
 8. [Điều quan trọng ở đây là gì](#8-điều-quan-trọng-ở-đây-là-gì)
 9. [Giải thích đúng bản chất](#9-giải-thích-đúng-bản-chất)
 10. [Phiên bản dễ gặp hơn trong thực tế](#10-phiên-bản-dễ-gặp-hơn-trong-thực-tế)
 11. [Phân biệt Simple Factory và Factory Method](#11-phân-biệt-simple-factory-và-factory-method)
 12. [Ví dụ khác: Notification](#12-ví-dụ-khác-notification)
 13. [Vì sao ví dụ này “đúng chất” Factory Method hơn](#13-vì-sao-ví-dụ-này-đúng-chất-factory-method-hơn)
-14. [Ưu điểm](#14-ưu-điểm-của-factory-method)
+14. [Ưu điểm của Factory Method](#14-ưu-điểm-của-factory-method)
 15. [Nhược điểm](#15-nhược-điểm)
 16. [Khi nào nên dùng](#16-khi-nào-nên-dùng)
 17. [Khi nào không nên dùng](#17-khi-nào-không-nên-dùng)
 18. [So sánh với `new`](#18-so-sánh-với-new)
 19. [So sánh với Singleton](#19-so-sánh-với-singleton)
 20. [So sánh với Abstract Factory](#20-so-sánh-với-abstract-factory)
-21. [Ví dụ thực tế: Dialog và Button](#21-ví-dụ-rất-thực-tế-dialog-và-button)
-22. [Điểm “ăn tiền” của Factory Method](#22-đây-là-điểm-ăn-tiền-của-factory-method)
+21. [Ví dụ rất thực tế: Dialog và Button](#21-ví-dụ-rất-thực-tế-dialog-và-button)
+22. [Đây là điểm “ăn tiền” của Factory Method](#22-đây-là-điểm-ăn-tiền-của-factory-method)
 23. [Hình dung cực ngắn](#23-hình-dung-cực-ngắn)
-24. [Mẫu code ngắn gọn dễ nhớ](#24-một-mẫu-code-ngắn-gọn-dễ-nhớ)
+24. [Một mẫu code ngắn gọn dễ nhớ](#24-một-mẫu-code-ngắn-gọn-dễ-nhớ)
 25. [Cách nhớ nhanh](#25-cách-nhớ-nhanh)
 26. [Sai lầm người mới hay gặp](#26-sai-lầm-người-mới-hay-gặp)
 27. [Kết luận dễ nhớ](#27-kết-luận-dễ-nhớ)
@@ -35,15 +39,22 @@
 
 ---
 
-## 1. Factory Method là gì?
+## Sơ đồ tổng quan
 
-Factory Method trong Java là một **mẫu thiết kế tạo đối tượng**.
-
-Nói thật đơn giản: thay vì viết `new` trực tiếp ở nhiều nơi, ta **giao việc tạo object cho một method riêng**.
+```mermaid
+flowchart TD
+    A[Client] --> B[Creator / Factory Method]
+    B --> C[ConcreteCreatorA]
+    B --> D[ConcreteCreatorB]
+    C --> E[ConcreteProductA]
+    D --> F[ConcreteProductB]
+    E --> G[Product]
+    F --> G
+```
 
 ---
 
-## 2. Ý tưởng cốt lõi
+## 1. Ý tưởng cốt lõi
 
 Giả sử bạn có nhiều loại đối tượng cùng họ, ví dụ:
 
@@ -72,18 +83,9 @@ Tức là:
 - nơi sử dụng **không cần quan tâm tạo cụ thể bằng cách nào**
 - chỉ cần biết nó sẽ nhận được một `Animal`
 
-### Sơ đồ ý tưởng
-
-```mermaid
-flowchart LR
-    A[Client] --> B[Factory Method]
-    B --> C[Concrete Product]
-    C --> D[Product Interface]
-```
-
 ---
 
-## 3. Factory Method dùng để làm gì
+## 2. Factory Method dùng để làm gì
 
 Nó hữu ích khi:
 
@@ -94,7 +96,7 @@ Nó hữu ích khi:
 
 ---
 
-## 4. Ví dụ đời thường dễ hiểu
+## 3. Ví dụ đời thường dễ hiểu
 
 Hãy tưởng tượng bạn gọi đồ uống ở quán.
 
@@ -114,19 +116,18 @@ Trong code cũng vậy:
 - code client chỉ yêu cầu object
 - factory quyết định tạo object nào
 
-### Mermaid minh họa
+### Hình dung nhanh
 
 ```mermaid
-flowchart TD
-    A[Khách hàng] --> B[Yêu cầu đồ uống]
-    B --> C[Quầy pha chế / Factory]
-    C --> D[Cà phê]
-    C --> E[Trà sữa]
+flowchart LR
+    A[Khách hàng] -->|Yêu cầu đồ uống| B[Quầy pha chế - Factory]
+    B --> C[Cà phê]
+    B --> D[Trà sữa]
 ```
 
 ---
 
-## 5. Vì sao cần Factory Method
+## 4. Vì sao cần Factory Method
 
 Nếu không dùng Factory Method, code thường như này:
 
@@ -140,7 +141,7 @@ if (type.equals("car")) {
 }
 ```
 
-### Vấn đề
+Vấn đề:
 
 - code tạo object nằm rải rác
 - thêm loại mới phải sửa nhiều nơi
@@ -150,7 +151,7 @@ Factory Method gom logic tạo object về một chỗ.
 
 ---
 
-## 6. Cấu trúc của Factory Method
+## 5. Cấu trúc của Factory Method
 
 Thông thường sẽ có:
 
@@ -159,47 +160,40 @@ Thông thường sẽ có:
 - **Creator**: class khai báo factory method
 - **ConcreteCreator**: class con override factory method để tạo object cụ thể
 
-### Sơ đồ lớp
+Nghe hơi lý thuyết, nên xem ví dụ sẽ dễ hơn.
+
+### Sơ đồ cấu trúc chuẩn
 
 ```mermaid
 classDiagram
     class Product {
         <<interface>>
-        +operation()
     }
 
-    class ConcreteProductA {
-        +operation()
-    }
-
-    class ConcreteProductB {
-        +operation()
-    }
-
+    class ConcreteProductA
+    class ConcreteProductB
     class Creator {
         <<abstract>>
-        +factoryMethod() Product
+        +createProduct() Product
     }
-
     class ConcreteCreatorA {
-        +factoryMethod() Product
+        +createProduct() Product
     }
-
     class ConcreteCreatorB {
-        +factoryMethod() Product
+        +createProduct() Product
     }
 
     Product <|.. ConcreteProductA
     Product <|.. ConcreteProductB
     Creator <|-- ConcreteCreatorA
     Creator <|-- ConcreteCreatorB
+    ConcreteCreatorA ..> ConcreteProductA : creates
+    ConcreteCreatorB ..> ConcreteProductB : creates
 ```
-
-Nghe hơi lý thuyết, nên xem ví dụ sẽ dễ hơn.
 
 ---
 
-## 7. Ví dụ chuẩn, dễ hiểu
+## 6. Ví dụ chuẩn, dễ hiểu
 
 ### Bước 1: Tạo `Product`
 
@@ -229,6 +223,8 @@ public class Cat implements Animal {
 }
 ```
 
+---
+
 ### Bước 3: Tạo `Creator`
 
 ```java
@@ -242,6 +238,8 @@ public abstract class AnimalFactory {
 ```java
 createAnimal()
 ```
+
+---
 
 ### Bước 4: Tạo `ConcreteCreator`
 
@@ -263,6 +261,8 @@ public class CatFactory extends AnimalFactory {
 }
 ```
 
+---
+
 ### Bước 5: Sử dụng
 
 ```java
@@ -279,26 +279,51 @@ public class Main {
 }
 ```
 
-### Kết quả output
-
-```text
-Gau gau
-Meo meo
-```
-
-### Luồng hoạt động
+### Sơ đồ cho ví dụ `Animal`
 
 ```mermaid
-sequenceDiagram
-    participant Client
-    participant DogFactory
-    participant Dog
+classDiagram
+    class Animal {
+        <<interface>>
+        +speak()
+    }
 
-    Client->>DogFactory: createAnimal()
-    DogFactory->>Dog: new Dog()
-    Dog-->>DogFactory: instance
-    DogFactory-->>Client: Animal
-    Client->>Dog: speak()
+    class Dog {
+        +speak()
+    }
+
+    class Cat {
+        +speak()
+    }
+
+    class AnimalFactory {
+        <<abstract>>
+        +createAnimal() Animal
+    }
+
+    class DogFactory {
+        +createAnimal() Animal
+    }
+
+    class CatFactory {
+        +createAnimal() Animal
+    }
+
+    Animal <|.. Dog
+    Animal <|.. Cat
+    AnimalFactory <|-- DogFactory
+    AnimalFactory <|-- CatFactory
+    DogFactory ..> Dog : creates
+    CatFactory ..> Cat : creates
+```
+
+---
+
+## 7. Kết quả
+
+```java
+Gau gau
+Meo meo
 ```
 
 ---
@@ -341,6 +366,15 @@ Nghĩa là:
 - lớp cha nói: “muốn tạo thì gọi method này”
 - lớp con nói: “tôi sẽ tạo ra loại cụ thể này”
 
+### Luồng quyết định
+
+```mermaid
+flowchart TD
+    A[Lớp cha định nghĩa createProduct()] --> B[Lớp con override method]
+    B --> C[Tạo ConcreteProduct cụ thể]
+    C --> D[Client nhận Product]
+```
+
 ---
 
 ## 10. Phiên bản dễ gặp hơn trong thực tế
@@ -360,7 +394,7 @@ public class AnimalFactory {
 }
 ```
 
-### Dùng
+Dùng:
 
 ```java
 AnimalFactory factory = new AnimalFactory();
@@ -372,16 +406,7 @@ a1.speak();
 a2.speak();
 ```
 
-### Output
-
-```text
-Gau gau
-Meo meo
-```
-
 ---
-
-## 11. Phân biệt Simple Factory và Factory Method
 
 ### Đây có phải Factory Method không?
 
@@ -395,15 +420,33 @@ Vì:
 
 Nó vẫn rất hữu ích và dễ hiểu cho người mới.
 
-### So sánh nhanh
+---
+
+## 11. Phân biệt Simple Factory và Factory Method
+
+### Simple Factory
+
+- một factory chung
+- thường nhận `String`, `enum`, `type`
+- dùng `if/else` hoặc `switch`
+- dễ viết, dễ hiểu
+
+### Factory Method
+
+- dùng kế thừa
+- mỗi factory con tạo một loại object riêng
+- đúng mẫu thiết kế hơn
+- dễ mở rộng theo hướng OOP hơn
+
+### Bảng so sánh nhanh
 
 | Tiêu chí | Simple Factory | Factory Method |
 |---|---|---|
-| Cách tổ chức | 1 factory chung | Nhiều factory con |
-| Cách chọn object | `if/else`, `switch` | Override method |
-| Mức độ OOP | Vừa phải | Rõ hơn, chuẩn mẫu thiết kế hơn |
-| Độ dễ hiểu | Dễ cho người mới | Khó hơn một chút |
-| Dễ mở rộng | Trung bình | Tốt hơn |
+| Cách tổ chức | Một factory chung | Nhiều factory con |
+| Cách chọn sản phẩm | `if/else`, `switch` | Kế thừa + override |
+| Mức độ đúng GoF | Không chuẩn hoàn toàn | Chuẩn hơn |
+| Dễ học | Dễ | Trung bình |
+| Mở rộng OOP | Vừa phải | Tốt hơn |
 
 ---
 
@@ -501,23 +544,43 @@ public class Main {
 }
 ```
 
-### Output
-
-```text
-Send email
-Send SMS
-```
-
-### Sơ đồ luồng hoạt động
+### Sơ đồ cho ví dụ `Notification`
 
 ```mermaid
-flowchart LR
-    A[Client] --> B[NotificationFactory]
-    B --> C[createNotification()]
-    C --> D[EmailNotification]
-    C --> E[SmsNotification]
-    D --> F[send()]
-    E --> F[send()]
+classDiagram
+    class Notification {
+        <<interface>>
+        +send()
+    }
+
+    class EmailNotification {
+        +send()
+    }
+
+    class SmsNotification {
+        +send()
+    }
+
+    class NotificationFactory {
+        <<abstract>>
+        +createNotification() Notification
+        +notifyUser()
+    }
+
+    class EmailNotificationFactory {
+        +createNotification() Notification
+    }
+
+    class SmsNotificationFactory {
+        +createNotification() Notification
+    }
+
+    Notification <|.. EmailNotification
+    Notification <|.. SmsNotification
+    NotificationFactory <|-- EmailNotificationFactory
+    NotificationFactory <|-- SmsNotificationFactory
+    EmailNotificationFactory ..> EmailNotification : creates
+    SmsNotificationFactory ..> SmsNotification : creates
 ```
 
 ---
@@ -534,7 +597,7 @@ Còn lớp con quyết định:
 - tạo `EmailNotification`
 - hay `SmsNotification`
 
-Đây chính là tinh thần của Factory Method:  
+Đây chính là tinh thần của Factory Method:
 **đẩy việc tạo đối tượng xuống lớp con**.
 
 ---
@@ -594,7 +657,7 @@ Nên dùng khi:
 - bạn muốn code client không gắn cứng với `new SomeClass()`
 - muốn dễ mở rộng thêm loại mới
 
-### Ví dụ phù hợp
+Ví dụ phù hợp:
 
 - tạo loại document (`PdfDocument`, `WordDocument`)
 - tạo loại button theo hệ điều hành
@@ -637,6 +700,17 @@ Khác biệt lớn nhất không phải là “ít code hơn”, mà là:
 - code client không phụ thuộc trực tiếp vào `CreditCardPayment`
 - sau này đổi loại payment dễ hơn
 
+### Sơ đồ so sánh
+
+```mermaid
+flowchart LR
+    A1[Client] --> B1[new CreditCardPayment()]
+    B1 --> C1[CreditCardPayment]
+
+    A2[Client] --> B2[PaymentFactory.createPayment()]
+    B2 --> C2[Payment]
+```
+
 ---
 
 ## 19. So sánh với Singleton
@@ -645,7 +719,7 @@ Bạn vừa học Singleton, nên nối tiếp sẽ rất dễ.
 
 ### Singleton
 
-Trả lời câu hỏi:  
+Trả lời câu hỏi:
 **“Lớp này chỉ nên có mấy object?”**
 
 Đáp án:
@@ -654,7 +728,7 @@ Trả lời câu hỏi:
 
 ### Factory Method
 
-Trả lời câu hỏi:  
+Trả lời câu hỏi:
 **“Tạo object bằng cách nào để linh hoạt và ít phụ thuộc?”**
 
 Đáp án:
@@ -663,16 +737,8 @@ Trả lời câu hỏi:
 
 ### Tóm gọn
 
-- **Singleton**: kiểm soát **số lượng instance**
-- **Factory Method**: kiểm soát **cách tạo instance**
-
-### Bảng so sánh
-
-| Mẫu thiết kế | Mục tiêu chính |
-|---|---|
-| Singleton | Đảm bảo chỉ có một instance |
-| Factory Method | Tạo object linh hoạt, ít phụ thuộc |
-| Abstract Factory | Tạo cả một họ object liên quan |
+- Singleton: kiểm soát **số lượng instance**
+- Factory Method: kiểm soát **cách tạo instance**
 
 ---
 
@@ -704,20 +770,18 @@ Ví dụ:
 - Mac
 - Dark theme
 
-### Nói ngắn
+Nói ngắn:
 
 - Factory Method: tạo **một sản phẩm**
 - Abstract Factory: tạo **một nhóm sản phẩm**
 
-### Mermaid so sánh
+### Bảng phân biệt nhanh
 
-```mermaid
-flowchart TD
-    A[Factory Patterns] --> B[Factory Method]
-    A --> C[Abstract Factory]
-    B --> D[Tạo 1 loại sản phẩm]
-    C --> E[Tạo cả họ sản phẩm]
-```
+| Mẫu thiết kế | Mục tiêu |
+|---|---|
+| Factory Method | Tạo một sản phẩm |
+| Abstract Factory | Tạo một họ sản phẩm liên quan |
+| Singleton | Giới hạn số lượng instance |
 
 ---
 
@@ -798,27 +862,43 @@ public class Main {
 }
 ```
 
-### Output
-
-```text
-Render Windows button
-Render HTML button
-```
-
-### Sơ đồ hoạt động
+### Sơ đồ cho ví dụ `Dialog` và `Button`
 
 ```mermaid
-sequenceDiagram
-    participant Client
-    participant Dialog
-    participant WindowsDialog
-    participant WindowsButton
+classDiagram
+    class Button {
+        <<interface>>
+        +render()
+    }
 
-    Client->>WindowsDialog: renderWindow()
-    WindowsDialog->>WindowsDialog: createButton()
-    WindowsDialog->>WindowsButton: new WindowsButton()
-    WindowsButton-->>WindowsDialog: button
-    WindowsDialog->>WindowsButton: render()
+    class WindowsButton {
+        +render()
+    }
+
+    class HtmlButton {
+        +render()
+    }
+
+    class Dialog {
+        <<abstract>>
+        +createButton() Button
+        +renderWindow()
+    }
+
+    class WindowsDialog {
+        +createButton() Button
+    }
+
+    class WebDialog {
+        +createButton() Button
+    }
+
+    Button <|.. WindowsButton
+    Button <|.. HtmlButton
+    Dialog <|-- WindowsDialog
+    Dialog <|-- WebDialog
+    WindowsDialog ..> WindowsButton : creates
+    WebDialog ..> HtmlButton : creates
 ```
 
 ---
@@ -905,13 +985,6 @@ public class Main {
 }
 ```
 
-### Output
-
-```text
-Using Product A
-Using Product B
-```
-
 ---
 
 ## 25. Cách nhớ nhanh
@@ -924,13 +997,10 @@ Factory Method =
 - method đó thường nằm trong **abstract creator**
 - **class con quyết định tạo sản phẩm nào**
 
-### Công thức cấu trúc
+### Công thức ghi nhớ nhanh
 
 ```text
-Product -> ConcreteProduct
-Creator -> factoryMethod()
-ConcreteCreator -> override factoryMethod()
-Client -> dùng Product thông qua Creator
+Product -> ConcreteProduct -> Creator -> ConcreteCreator -> createProduct()
 ```
 
 ---
@@ -988,20 +1058,14 @@ Nhưng đổi lại:
 
 ## Tóm tắt siêu ngắn
 
-- Factory Method là mẫu thiết kế tạo object
-- Client không nên phụ thuộc quá chặt vào class cụ thể
-- Class cha định nghĩa cách tạo
-- Class con quyết định tạo object nào
-- Phù hợp khi có nhiều loại object cùng họ
-- Không nên lạm dụng cho bài toán quá nhỏ
+- Factory Method giúp client không phải `new` trực tiếp class cụ thể.
+- Client làm việc với abstraction (`interface`, `abstract class`).
+- Class cha định nghĩa cách gọi tạo object.
+- Class con quyết định object cụ thể nào sẽ được tạo.
+- Phù hợp khi cần mở rộng, giảm phụ thuộc, và tách logic khởi tạo.
 
 ---
 
 ## Gợi ý học tiếp
 
-Sau Factory Method, nên học tiếp:
-
-1. **Abstract Factory**
-2. **Builder**
-3. **Prototype**
-4. **Singleton** (so sánh lại để nhớ chắc hơn)
+Mình có thể làm tiếp phần **Abstract Factory** theo đúng kiểu dễ hiểu như trên, hoặc viết bảng **so sánh Singleton vs Factory Method vs Abstract Factory** để bạn học một mạch.

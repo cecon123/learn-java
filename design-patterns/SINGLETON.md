@@ -1,5 +1,12 @@
 # Singleton trong Java
 
+> **Singleton** là một **mẫu thiết kế** dùng khi bạn muốn:
+>
+> - một lớp chỉ có **duy nhất 1 đối tượng**
+> - và mọi nơi trong chương trình đều dùng chung đối tượng đó
+>
+> Nói đơn giản: thay vì cho tạo ra nhiều object bằng `new`, ta ép lớp đó chỉ được tạo **một lần duy nhất**.
+
 ---
 
 ## Mục lục
@@ -64,10 +71,10 @@ Khi đó `config1` và `config2` thực ra là **cùng một object**.
 
 ```mermaid
 flowchart LR
-    A[Code ở nhiều nơi] --> B[ConfigManager.getInstance()]
-    C[Module khác] --> B
-    D[Service khác] --> B
-    B --> E[(Chỉ 1 object ConfigManager)]
+    A[Nhieu noi trong code] --> B[Lay instance]
+    C[Module khac] --> B
+    D[Service khac] --> B
+    B --> E[Mot object ConfigManager]
 ```
 
 ---
@@ -112,9 +119,9 @@ Thường tên là `getInstance()`.
 ```mermaid
 classDiagram
     class Singleton {
-        - static Singleton instance
-        - Singleton()
-        + static Singleton getInstance()
+        -instance : Singleton
+        -Singleton()
+        +getInstance() Singleton
     }
 ```
 
@@ -161,16 +168,16 @@ sequenceDiagram
     participant M as Main
     participant S as Singleton
 
-    M->>S: getInstance()
-    alt instance == null
-        S->>S: tạo new Singleton()
-        S-->>M: trả về instance
-    else instance đã tồn tại
-        S-->>M: trả về instance cũ
+    M->>S: getInstance
+    alt Chua co instance
+        S->>S: Tao Singleton moi
+        S-->>M: Tra ve instance
+    else Da co instance
+        S-->>M: Tra ve instance cu
     end
 
-    M->>S: getInstance()
-    S-->>M: trả về cùng instance
+    M->>S: getInstance
+    S-->>M: Tra ve cung instance
 ```
 
 ---
@@ -232,8 +239,8 @@ public class Singleton {
 
 ```mermaid
 flowchart TD
-    A[Class được load] --> B[Tạo instance ngay lập tức]
-    B --> C[getInstance luôn trả về object đã có]
+    A[Class duoc load] --> B[Tao instance ngay]
+    B --> C[getInstance tra ve object co san]
 ```
 
 ---
@@ -278,16 +285,16 @@ Ví dụ:
 
 ```mermaid
 sequenceDiagram
-    participant A as Thread A
-    participant B as Thread B
+    participant TA as Thread A
+    participant TB as Thread B
     participant S as Singleton
 
-    A->>S: getInstance()
-    B->>S: getInstance()
-    A->>S: thấy instance == null
-    B->>S: thấy instance == null
-    A->>S: tạo object 1
-    B->>S: tạo object 2
+    TA->>S: getInstance
+    TB->>S: getInstance
+    TA->>S: Thay instance rong
+    TB->>S: Thay instance rong
+    TA->>S: Tao object 1
+    TB->>S: Tao object 2
 ```
 
 ---
@@ -362,12 +369,12 @@ public class Singleton {
 
 ```mermaid
 flowchart TD
-    A[getInstance()] --> B{instance == null?}
-    B -- No --> C[Trả về instance]
-    B -- Yes --> D[Khóa synchronized]
-    D --> E{instance == null lần 2?}
-    E -- Yes --> F[Tạo instance]
-    E -- No --> C
+    A[getInstance] --> B{Da co instance?}
+    B -- Co --> C[Tra ve instance]
+    B -- Chua --> D[Dong bo hoa]
+    D --> E{Kiem tra lai}
+    E -- Chua --> F[Tao instance]
+    E -- Co --> C
     F --> C
 ```
 
@@ -405,9 +412,9 @@ Nhiều người đánh giá đây là một trong các cách đẹp và hiệu 
 
 ```mermaid
 flowchart LR
-    A[getInstance()] --> B[Load Holder class khi cần]
-    B --> C[Tạo Holder.INSTANCE đúng 1 lần]
-    C --> D[Trả về INSTANCE]
+    A[getInstance] --> B[Load Holder khi can]
+    B --> C[Tao Holder INSTANCE mot lan]
+    C --> D[Tra ve INSTANCE]
 ```
 
 ---
@@ -527,10 +534,10 @@ Trong Spring, mặc định `UserService` thường là một singleton bean.
 
 ```mermaid
 flowchart LR
-    A[Spring Container] --> B[Tạo 1 bean UserService]
+    A[Spring Container] --> B[Mot bean UserService]
     C[Controller A] --> B
     D[Controller B] --> B
-    E[Service khác] --> B
+    E[Service khac] --> B
 ```
 
 ---
@@ -623,11 +630,11 @@ Nhưng cách này vẫn không “vững” bằng `enum`.
 
 ```mermaid
 flowchart TD
-    A[Chọn Singleton] --> B{Ưu tiên gì?}
-    B -->|Đơn giản| C[Eager]
-    B -->|Lazy + đẹp + an toàn| D[Holder Pattern]
-    B -->|Chống lỗi mạnh nhất| E[enum]
-    B -->|Muốn hiểu sâu concurrency| F[Double-Checked Locking]
+    A[Chon Singleton] --> B{Uu tien dieu gi}
+    B -->|Don gian| C[Eager]
+    B -->|Lazy va an toan| D[Holder Pattern]
+    B -->|Chong loi tot nhat| E[Enum]
+    B -->|Hieu sau da luong| F[Double Checked Locking]
 ```
 
 ---
@@ -728,9 +735,9 @@ Singleton =
 
 ```mermaid
 flowchart LR
-    A[private constructor] --> D[Singleton]
-    B[static instance] --> D
-    C[static getInstance()] --> D
+    A[Private constructor] --> D[Singleton]
+    B[Static instance] --> D
+    C[Static getInstance] --> D
 ```
 
 ---
@@ -812,6 +819,6 @@ Trong Java hiện đại, lựa chọn tốt thường là:
 
 - Giữ lại **đầy đủ toàn bộ nội dung** đã giải thích
 - Sắp xếp lại bằng **mục lục** để dễ đọc
-- Thêm **Mermaid diagrams** để nhìn trực quan hơn
+- Thêm **Mermaid diagrams** đã tối ưu cú pháp để render ổn định hơn trên GitHub
 - Thêm **bảng so sánh** giữa các cách cài đặt
 - Trình bày lại theo kiểu README để tiện học, chia sẻ hoặc đưa lên GitHub

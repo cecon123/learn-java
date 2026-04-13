@@ -1,49 +1,41 @@
 # Abstract Factory trong Java
 
+> **Factory Method** tạo **một** sản phẩm.  
+> **Abstract Factory** tạo **một họ sản phẩm**.
+
+Abstract Factory trong Java là mẫu thiết kế dùng để **tạo ra cả một nhóm object liên quan với nhau**, mà không cần chỉ rõ class cụ thể.
+
 ---
 
 ## Mục lục
 
-1. [Abstract Factory là gì?](#1-abstract-factory-là-gì)
-2. [Ý tưởng cốt lõi](#2-ý-tưởng-cốt-lõi)
-3. [Hình dung đời thường](#3-hình-dung-đời-thường)
-4. [Khi nào cần Abstract Factory](#4-khi-nào-cần-abstract-factory)
-5. [Cấu trúc cơ bản](#5-cấu-trúc-cơ-bản)
-6. [Sơ đồ tổng quan bằng Mermaid](#6-sơ-đồ-tổng-quan-bằng-mermaid)
-7. [Ví dụ chuẩn: GUI Windows và Mac](#7-ví-dụ-chuẩn-gui-windows-và-mac)
-8. [Điều hay ở ví dụ này](#8-điều-hay-ở-ví-dụ-này)
-9. [Vì sao gọi là “Abstract Factory”](#9-vì-sao-gọi-là-abstract-factory)
-10. [So với Factory Method](#10-so-với-factory-method)
-11. [Cách nhớ cực nhanh](#11-cách-nhớ-cực-nhanh)
-12. [Ví dụ khác: Furniture](#12-ví-dụ-khác-furniture)
-13. [Lợi ích lớn nhất](#13-lợi-ích-lớn-nhất-của-abstract-factory)
-14. [Nhược điểm](#14-nhược-điểm)
-15. [Khi nào nên dùng](#15-khi-nào-nên-dùng)
-16. [Khi nào không nên dùng](#16-khi-nào-không-nên-dùng)
-17. [So sánh nhanh 3 mẫu đã học](#17-so-sánh-nhanh-3-mẫu-bạn-vừa-học)
-18. [Bảng so sánh rất dễ nhớ](#18-bảng-so-sánh-rất-dễ-nhớ)
-19. [Mối quan hệ giữa Factory Method và Abstract Factory](#19-mối-quan-hệ-giữa-factory-method-và-abstract-factory)
-20. [Ví dụ thực tế hơn](#20-ví-dụ-thực-tế-dễ-hiểu-hơn)
-21. [Sai lầm người mới hay gặp](#21-sai-lầm-người-mới-hay-gặp)
-22. [Mẫu code ngắn gọn dễ nhớ](#22-một-mẫu-code-ngắn-gọn-dễ-nhớ)
-23. [Công thức nhớ 1 câu](#23-công-thức-nhớ-1-câu)
-24. [Kết luận](#24-kết-luận)
-25. [Chốt cực ngắn để nhớ](#25-chốt-cực-ngắn-để-nhớ)
+- [1. Ý tưởng cốt lõi](#1-ý-tưởng-cốt-lõi)
+- [2. Hình dung đời thường](#2-hình-dung-đời-thường)
+- [3. Khi nào cần Abstract Factory](#3-khi-nào-cần-abstract-factory)
+- [4. Cấu trúc cơ bản](#4-cấu-trúc-cơ-bản)
+- [5. Ví dụ chuẩn: GUI Windows và Mac](#5-ví-dụ-chuẩn-gui-windows-và-mac)
+- [6. Điều hay ở ví dụ này](#6-điều-hay-ở-ví-dụ-này)
+- [7. Vì sao gọi là “Abstract Factory”](#7-vì-sao-gọi-là-abstract-factory)
+- [8. So với Factory Method](#8-so-với-factory-method)
+- [9. Cách nhớ cực nhanh](#9-cách-nhớ-cực-nhanh)
+- [10. Ví dụ khác: Furniture](#10-ví-dụ-khác-furniture)
+- [11. Lợi ích lớn nhất của Abstract Factory](#11-lợi-ích-lớn-nhất-của-abstract-factory)
+- [12. Nhược điểm](#12-nhược-điểm)
+- [13. Khi nào nên dùng](#13-khi-nào-nên-dùng)
+- [14. Khi nào không nên dùng](#14-khi-nào-không-nên-dùng)
+- [15. So sánh nhanh 3 mẫu bạn vừa học](#15-so-sánh-nhanh-3-mẫu-bạn-vừa-học)
+- [16. Bảng so sánh rất dễ nhớ](#16-bảng-so-sánh-rất-dễ-nhớ)
+- [17. Mối quan hệ giữa Factory Method và Abstract Factory](#17-mối-quan-hệ-giữa-factory-method-và-abstract-factory)
+- [18. Ví dụ thực tế dễ hiểu hơn](#18-ví-dụ-thực-tế-dễ-hiểu-hơn)
+- [19. Sai lầm người mới hay gặp](#19-sai-lầm-người-mới-hay-gặp)
+- [20. Một mẫu code ngắn gọn dễ nhớ](#20-một-mẫu-code-ngắn-gọn-dễ-nhớ)
+- [21. Công thức nhớ 1 câu](#21-công-thức-nhớ-1-câu)
+- [22. Kết luận](#22-kết-luận)
+- [23. Chốt cực ngắn để nhớ](#23-chốt-cực-ngắn-để-nhớ)
 
 ---
 
-## 1. Abstract Factory là gì?
-
-**Abstract Factory trong Java là mẫu thiết kế dùng để tạo ra cả một nhóm object liên quan với nhau mà không cần chỉ rõ class cụ thể.**
-
-Nói thật dễ hiểu:
-
-- **Factory Method**: tạo **một** sản phẩm
-- **Abstract Factory**: tạo **một họ sản phẩm**
-
----
-
-## 2. Ý tưởng cốt lõi
+## 1. Ý tưởng cốt lõi
 
 Giả sử bạn đang làm giao diện cho 2 nền tảng:
 
@@ -64,9 +56,22 @@ Ta muốn:
 
 Abstract Factory giúp làm việc đó.
 
+### Mermaid: nhìn nhanh ý tưởng “một họ sản phẩm”
+
+```mermaid
+flowchart TB
+    A[Chọn factory] --> B{Loại giao diện}
+    B -->|Windows| C[WindowsFactory]
+    B -->|Mac| D[MacFactory]
+    C --> E[WindowsButton]
+    C --> F[WindowsCheckbox]
+    D --> G[MacButton]
+    D --> H[MacCheckbox]
+```
+
 ---
 
-## 3. Hình dung đời thường
+## 2. Hình dung đời thường
 
 Hãy tưởng tượng bạn mua **combo nội thất** theo phong cách.
 
@@ -88,11 +93,25 @@ Bạn không muốn bị trộn kiểu như:
 - bàn cổ điển
 - tủ hiện đại
 
-Abstract Factory giống như một **nhà cung cấp bộ sản phẩm đồng bộ**.
+Abstract Factory giống như một “nhà cung cấp bộ sản phẩm đồng bộ”.
+
+### Mermaid: ví dụ combo nội thất
+
+```mermaid
+flowchart LR
+    A[Nhà cung cấp bộ sản phẩm] --> B[Modern Set]
+    A --> C[Classic Set]
+    B --> B1[Ghế hiện đại]
+    B --> B2[Bàn hiện đại]
+    B --> B3[Tủ hiện đại]
+    C --> C1[Ghế cổ điển]
+    C --> C2[Bàn cổ điển]
+    C --> C3[Tủ cổ điển]
+```
 
 ---
 
-## 4. Khi nào cần Abstract Factory
+## 3. Khi nào cần Abstract Factory
 
 Dùng khi:
 
@@ -103,7 +122,7 @@ Dùng khi:
 
 ---
 
-## 5. Cấu trúc cơ bản
+## 4. Cấu trúc cơ bản
 
 Abstract Factory thường có:
 
@@ -112,102 +131,43 @@ Abstract Factory thường có:
 - **Abstract Factory**: interface tạo các loại sản phẩm
 - **Concrete Factory**: factory cụ thể tạo ra cả bộ sản phẩm cùng họ
 
----
-
-## 6. Sơ đồ tổng quan bằng Mermaid
-
-### 6.1. Sơ đồ quan hệ lớp
+### Mermaid: cấu trúc tổng quát chuẩn GitHub
 
 ```mermaid
 classDiagram
-    class Button {
-        <<interface>>
-        +paint()
+    class AbstractFactory {
+        +createProductA()
+        +createProductB()
     }
 
-    class Checkbox {
-        <<interface>>
-        +paint()
-    }
+    class ConcreteFactory1
+    class ConcreteFactory2
 
-    class WindowsButton
-    class MacButton
-    class WindowsCheckbox
-    class MacCheckbox
+    class AbstractProductA
+    class AbstractProductB
 
-    Button <|.. WindowsButton
-    Button <|.. MacButton
-    Checkbox <|.. WindowsCheckbox
-    Checkbox <|.. MacCheckbox
+    class ProductA1
+    class ProductA2
+    class ProductB1
+    class ProductB2
 
-    class GUIFactory {
-        <<interface>>
-        +createButton() Button
-        +createCheckbox() Checkbox
-    }
+    AbstractFactory <|.. ConcreteFactory1
+    AbstractFactory <|.. ConcreteFactory2
 
-    class WindowsFactory
-    class MacFactory
+    AbstractProductA <|.. ProductA1
+    AbstractProductA <|.. ProductA2
+    AbstractProductB <|.. ProductB1
+    AbstractProductB <|.. ProductB2
 
-    GUIFactory <|.. WindowsFactory
-    GUIFactory <|.. MacFactory
-
-    WindowsFactory ..> WindowsButton : creates
-    WindowsFactory ..> WindowsCheckbox : creates
-    MacFactory ..> MacButton : creates
-    MacFactory ..> MacCheckbox : creates
-
-    class Application {
-        -Button button
-        -Checkbox checkbox
-        +Application(factory)
-        +paint()
-    }
-
-    Application --> GUIFactory
-    Application --> Button
-    Application --> Checkbox
-```
-
-### 6.2. Sơ đồ luồng hoạt động
-
-```mermaid
-flowchart TD
-    A[Main chọn OS hoặc cấu hình] --> B{Factory nào?}
-    B -->|Windows| C[WindowsFactory]
-    B -->|Mac| D[MacFactory]
-
-    C --> E[createButton -> WindowsButton]
-    C --> F[createCheckbox -> WindowsCheckbox]
-
-    D --> G[createButton -> MacButton]
-    D --> H[createCheckbox -> MacCheckbox]
-
-    E --> I[Application dùng Button]
-    F --> I
-    G --> I
-    H --> I
-
-    I --> J[Client chỉ làm việc với abstraction]
-```
-
-### 6.3. Cách nhớ bằng hình ảnh
-
-```mermaid
-flowchart LR
-    A[Abstract Factory] --> B[Factory cho cả combo]
-    B --> C[Button]
-    B --> D[Checkbox]
-    B --> E[TextBox]
-
-    C --> F[WindowsButton hoặc MacButton]
-    D --> G[WindowsCheckbox hoặc MacCheckbox]
-    E --> H[WindowsTextBox hoặc MacTextBox]
+    ConcreteFactory1 ..> ProductA1 : creates
+    ConcreteFactory1 ..> ProductB1 : creates
+    ConcreteFactory2 ..> ProductA2 : creates
+    ConcreteFactory2 ..> ProductB2 : creates
 ```
 
 ---
 
-## 7. Ví dụ chuẩn: GUI Windows và Mac
+## 5. Ví dụ chuẩn: GUI Windows và Mac
 
 ### Bước 1: Tạo các loại sản phẩm trừu tượng
 
@@ -226,6 +186,8 @@ public interface Checkbox {
     void paint();
 }
 ```
+
+---
 
 ### Bước 2: Tạo sản phẩm cụ thể cho Windows
 
@@ -247,6 +209,8 @@ public class WindowsCheckbox implements Checkbox {
 }
 ```
 
+---
+
 ### Bước 3: Tạo sản phẩm cụ thể cho Mac
 
 ```java
@@ -267,6 +231,8 @@ public class MacCheckbox implements Checkbox {
 }
 ```
 
+---
+
 ### Bước 4: Tạo Abstract Factory
 
 ```java
@@ -282,6 +248,8 @@ Factory này không chỉ tạo 1 sản phẩm, mà tạo được **nhiều s�
 
 - button
 - checkbox
+
+---
 
 ### Bước 5: Tạo Concrete Factory
 
@@ -317,6 +285,8 @@ public class MacFactory implements GUIFactory {
 }
 ```
 
+---
+
 ### Bước 6: Client sử dụng
 
 ```java
@@ -335,6 +305,8 @@ public class Application {
     }
 }
 ```
+
+---
 
 ### Bước 7: Main
 
@@ -357,33 +329,30 @@ public class Main {
 }
 ```
 
-### Output minh họa
+### Mermaid: luồng tạo object trong ví dụ GUI
 
-Khi `os = "Windows"`:
+```mermaid
+sequenceDiagram
+    participant Main
+    participant Factory as GUIFactory
+    participant App as Application
+    participant Button
+    participant Checkbox
 
-```text
-Render Windows Button
-Render Windows Checkbox
+    Main->>Factory: chọn WindowsFactory / MacFactory
+    Main->>App: new Application(factory)
+    App->>Factory: createButton()
+    Factory-->>App: Button cụ thể
+    App->>Factory: createCheckbox()
+    Factory-->>App: Checkbox cụ thể
+    Main->>App: paint()
+    App->>Button: paint()
+    App->>Checkbox: paint()
 ```
-
-Khi `os = "Mac"`:
-
-```text
-Render Mac Button
-Render Mac Checkbox
-```
-
-### Giải thích rất trực quan
-
-- `Main` quyết định chọn factory nào
-- `Application` nhận factory
-- `Application` gọi factory để tạo các object cần thiết
-- các object được tạo ra luôn cùng **một họ**
-- `Application` không cần biết đang dùng Windows hay Mac
 
 ---
 
-## 8. Điều hay ở ví dụ này
+## 6. Điều hay ở ví dụ này
 
 `Application` không cần biết:
 
@@ -402,7 +371,7 @@ Nghĩa là client làm việc với **abstraction**, không phụ thuộc class 
 
 ---
 
-## 9. Vì sao gọi là “Abstract Factory”
+## 7. Vì sao gọi là “Abstract Factory”
 
 Vì factory này là **factory trừu tượng** mô tả cách tạo ra **một bộ sản phẩm**.
 
@@ -424,7 +393,7 @@ Factory cụ thể sẽ quyết định:
 
 ---
 
-## 10. So với Factory Method
+## 8. So với Factory Method
 
 Đây là phần rất quan trọng vì 2 mẫu này dễ nhầm.
 
@@ -439,6 +408,8 @@ Button createButton();
 ```
 
 Mỗi class con quyết định tạo một loại button.
+
+---
 
 ### Abstract Factory
 
@@ -464,30 +435,32 @@ hoặc cả bộ:
 - MacCheckbox
 - MacTextBox
 
-### So sánh siêu nhanh
+### Mermaid: so sánh nhanh
 
-| Tiêu chí | Factory Method | Abstract Factory |
-| --- | --- | --- |
-| Mục tiêu | Tạo 1 sản phẩm | Tạo 1 họ sản phẩm |
-| Mức độ | Nhỏ hơn | Lớn hơn |
-| Số sản phẩm tạo ra | Một loại | Nhiều loại liên quan |
-| Trường hợp dùng | Chọn implementation cho 1 object | Chọn cả bộ object đồng bộ |
+```mermaid
+flowchart LR
+    A[Factory Method] --> A1[Tạo 1 sản phẩm]
+    B[Abstract Factory] --> B1[Tạo 1 họ sản phẩm]
+    B1 --> B2[Button]
+    B1 --> B3[Checkbox]
+    B1 --> B4[TextBox]
+```
 
 ---
 
-## 11. Cách nhớ cực nhanh
+## 9. Cách nhớ cực nhanh
 
 ### Factory Method
 
-**“Cho tôi một món.”**
+“Cho tôi một món.”
 
 ### Abstract Factory
 
-**“Cho tôi cả combo cùng style.”**
+“Cho tôi cả combo cùng style.”
 
 ---
 
-## 12. Ví dụ khác: Furniture
+## 10. Ví dụ khác: Furniture
 
 Giả sử bạn có 2 phong cách nội thất:
 
@@ -498,6 +471,8 @@ Và 2 loại sản phẩm:
 
 - Chair
 - Sofa
+
+---
 
 ### Abstract Products
 
@@ -512,6 +487,8 @@ public interface Sofa {
     void lieOn();
 }
 ```
+
+---
 
 ### Concrete Products - Modern
 
@@ -533,6 +510,8 @@ public class ModernSofa implements Sofa {
 }
 ```
 
+---
+
 ### Concrete Products - Victorian
 
 ```java
@@ -553,6 +532,8 @@ public class VictorianSofa implements Sofa {
 }
 ```
 
+---
+
 ### Abstract Factory
 
 ```java
@@ -561,6 +542,8 @@ public interface FurnitureFactory {
     Sofa createSofa();
 }
 ```
+
+---
 
 ### Concrete Factories
 
@@ -592,6 +575,8 @@ public class VictorianFurnitureFactory implements FurnitureFactory {
 }
 ```
 
+---
+
 ### Client
 
 ```java
@@ -611,6 +596,8 @@ public class FurnitureStore {
 }
 ```
 
+---
+
 ### Main
 
 ```java
@@ -623,26 +610,17 @@ public class Main {
 }
 ```
 
-### Output minh họa
-
-Khi dùng `ModernFurnitureFactory`:
-
-```text
-Sit on modern chair
-Lie on modern sofa
-```
-
-Khi dùng `VictorianFurnitureFactory`:
-
-```text
-Sit on victorian chair
-Lie on victorian sofa
-```
-
-### Mermaid cho ví dụ Furniture
+### Mermaid: ví dụ Furniture
 
 ```mermaid
 classDiagram
+    class FurnitureFactory {
+        <<interface>>
+        +createChair()
+        +createSofa()
+    }
+    class ModernFurnitureFactory
+    class VictorianFurnitureFactory
     class Chair {
         <<interface>>
         +sitOn()
@@ -651,33 +629,27 @@ classDiagram
         <<interface>>
         +lieOn()
     }
-
     class ModernChair
-    class VictorianChair
     class ModernSofa
+    class VictorianChair
     class VictorianSofa
 
+    FurnitureFactory <|.. ModernFurnitureFactory
+    FurnitureFactory <|.. VictorianFurnitureFactory
     Chair <|.. ModernChair
     Chair <|.. VictorianChair
     Sofa <|.. ModernSofa
     Sofa <|.. VictorianSofa
 
-    class FurnitureFactory {
-        <<interface>>
-        +createChair() Chair
-        +createSofa() Sofa
-    }
-
-    class ModernFurnitureFactory
-    class VictorianFurnitureFactory
-
-    FurnitureFactory <|.. ModernFurnitureFactory
-    FurnitureFactory <|.. VictorianFurnitureFactory
+    ModernFurnitureFactory ..> ModernChair : creates
+    ModernFurnitureFactory ..> ModernSofa : creates
+    VictorianFurnitureFactory ..> VictorianChair : creates
+    VictorianFurnitureFactory ..> VictorianSofa : creates
 ```
 
 ---
 
-## 13. Lợi ích lớn nhất của Abstract Factory
+## 11. Lợi ích lớn nhất của Abstract Factory
 
 ### a) Đảm bảo sản phẩm cùng họ
 
@@ -710,7 +682,7 @@ Muốn thêm họ mới, ví dụ `ArtDeco`, chỉ cần thêm:
 
 ---
 
-## 14. Nhược điểm
+## 12. Nhược điểm
 
 ### a) Số lượng class tăng nhiều
 
@@ -739,26 +711,26 @@ Tức là:
 
 ---
 
-## 15. Khi nào nên dùng
+## 13. Khi nào nên dùng
 
 Nên dùng khi:
 
 - có nhiều họ sản phẩm liên quan
 - cần đảm bảo các object sinh ra tương thích với nhau
-- muốn đổi cả bộ cấu hình hoặc sản phẩm theo ngữ cảnh
+- muốn đổi cả bộ cấu hình/sản phẩm theo ngữ cảnh
 - hệ thống có nhiều theme, nhiều platform, nhiều “family”
 
 Ví dụ:
 
-- giao diện Windows, Mac, Linux
-- light theme, dark theme
+- giao diện Windows/Mac/Linux
+- light theme/dark theme
 - adapter cho nhiều database
 - nhiều loại widget theo hệ điều hành
-- nhiều bộ parser hoặc serializer theo định dạng
+- nhiều bộ parser/serializer theo định dạng
 
 ---
 
-## 16. Khi nào không nên dùng
+## 14. Khi nào không nên dùng
 
 Không nên dùng khi:
 
@@ -769,7 +741,7 @@ Không nên dùng khi:
 
 ---
 
-## 17. So sánh nhanh 3 mẫu bạn vừa học
+## 15. So sánh nhanh 3 mẫu bạn vừa học
 
 ### Singleton
 
@@ -781,6 +753,8 @@ Trả lời:
 
 - chỉ một object duy nhất
 
+---
+
 ### Factory Method
 
 Giải quyết:
@@ -790,6 +764,8 @@ Giải quyết:
 Trả lời:
 
 - dùng method tạo object, thường để lớp con quyết định
+
+---
 
 ### Abstract Factory
 
@@ -803,7 +779,7 @@ Trả lời:
 
 ---
 
-## 18. Bảng so sánh rất dễ nhớ
+## 16. Bảng so sánh rất dễ nhớ
 
 | Mẫu thiết kế | Mục tiêu |
 | --- | --- |
@@ -813,7 +789,7 @@ Trả lời:
 
 ---
 
-## 19. Mối quan hệ giữa Factory Method và Abstract Factory
+## 17. Mối quan hệ giữa Factory Method và Abstract Factory
 
 Abstract Factory thường **bên trong có nhiều factory method**.
 
@@ -838,24 +814,21 @@ Nên có thể hiểu:
 - **Factory Method** là tạo 1 sản phẩm
 - **Abstract Factory** là gom nhiều factory method lại để tạo một họ sản phẩm
 
-### Mermaid minh họa mối quan hệ
+### Mermaid: mối quan hệ giữa 2 mẫu
 
 ```mermaid
 flowchart TD
-    A[Abstract Factory] --> B[Factory Method 1: createButton]
-    A --> C[Factory Method 2: createCheckbox]
-    A --> D[Factory Method 3: createTextBox]
-    B --> E[Tạo 1 sản phẩm]
-    C --> F[Tạo 1 sản phẩm]
-    D --> G[Tạo 1 sản phẩm]
-    E --> H[Cả nhóm thành 1 họ sản phẩm]
-    F --> H
-    G --> H
+    A[Abstract Factory] --> B[createButton()]
+    A --> C[createCheckbox()]
+    A --> D[createTextBox()]
+    B --> E[Factory Method cho Button]
+    C --> F[Factory Method cho Checkbox]
+    D --> G[Factory Method cho TextBox]
 ```
 
 ---
 
-## 20. Ví dụ thực tế dễ hiểu hơn
+## 18. Ví dụ thực tế dễ hiểu hơn
 
 Giả sử bạn viết app thương mại điện tử hỗ trợ 2 thị trường:
 
@@ -892,7 +865,7 @@ public interface MarketFactory {
 
 Đây là Abstract Factory rất thực tế.
 
-### Hình dung nhanh
+### Mermaid: ví dụ e-commerce đa thị trường
 
 ```mermaid
 flowchart LR
@@ -900,18 +873,18 @@ flowchart LR
     A --> C[PaymentProcessor]
     A --> D[TaxCalculator]
 
-    E[VietnamFactory] --> F[VietnamInvoice]
-    E --> G[VietnamPaymentProcessor]
-    E --> H[VietnamTaxCalculator]
+    E[VietnamFactory] --> E1[VietnamInvoice]
+    E --> E2[VietnamPaymentProcessor]
+    E --> E3[VietnamTaxCalculator]
 
-    I[JapanFactory] --> J[JapanInvoice]
-    I --> K[JapanPaymentProcessor]
-    I --> L[JapanTaxCalculator]
+    F[JapanFactory] --> F1[JapanInvoice]
+    F --> F2[JapanPaymentProcessor]
+    F --> F3[JapanTaxCalculator]
 ```
 
 ---
 
-## 21. Sai lầm người mới hay gặp
+## 19. Sai lầm người mới hay gặp
 
 ### a) Nghĩ rằng nhiều factory là Abstract Factory
 
@@ -931,7 +904,7 @@ Nếu sản phẩm không liên quan nhau, Abstract Factory không còn hợp l�
 
 ---
 
-## 22. Một mẫu code ngắn gọn dễ nhớ
+## 20. Một mẫu code ngắn gọn dễ nhớ
 
 ```java
 interface Button {
@@ -1004,35 +977,15 @@ public class Main {
 }
 ```
 
-### Output
-
-```text
-Windows Button
-Windows Checkbox
-```
-
-Nếu đổi:
-
-```java
-GUIFactory factory = new MacFactory();
-```
-
-thì output sẽ là:
-
-```text
-Mac Button
-Mac Checkbox
-```
-
 ---
 
-## 23. Công thức nhớ 1 câu
+## 21. Công thức nhớ 1 câu
 
 **Factory Method tạo một món; Abstract Factory tạo cả bộ món cùng style.**
 
 ---
 
-## 24. Kết luận
+## 22. Kết luận
 
 Abstract Factory trong Java là mẫu thiết kế giúp bạn tạo ra **cả một họ đối tượng liên quan với nhau**, mà client chỉ làm việc với interface, không phụ thuộc vào class cụ thể.
 
@@ -1050,27 +1003,10 @@ Nhưng đổi lại:
 
 ---
 
-## 25. Chốt cực ngắn để nhớ
+## 23. Chốt cực ngắn để nhớ
 
 - **Singleton**: 1 object duy nhất
 - **Factory Method**: tạo 1 object linh hoạt
 - **Abstract Factory**: tạo cả nhóm object liên quan
 
----
-
-## Tóm tắt một màn hình
-
-> **Abstract Factory = tạo cả bộ sản phẩm cùng họ, cùng style, cùng ngữ cảnh.**
->
-> Ví dụ:
->
-> - WindowsFactory → WindowsButton + WindowsCheckbox
-> - MacFactory → MacButton + MacCheckbox
-> - ModernFurnitureFactory → ModernChair + ModernSofa
-> - VietnamFactory → VietnamInvoice + VietnamPaymentProcessor + VietnamTaxCalculator
-
----
-
-## Gợi ý học tiếp
-
-Bước tiếp theo hợp lý nhất là **Builder**, vì nó cũng thuộc nhóm tạo object và rất hay bị so sánh với Factory.
+Nếu bạn muốn, bước tiếp theo hợp lý nhất là **Builder**, vì nó cũng thuộc nhóm tạo object và rất hay bị so sánh với Factory.
